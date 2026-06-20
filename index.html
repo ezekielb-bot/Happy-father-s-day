@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Optimization Portal</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        #terminal {
+            width: 100%;
+            max-width: 500px;
+            background: #000;
+            border: 2px solid #333;
+            padding: 15px;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+            min-height: 400px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .btn {
+            background: #000;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn:hover {
+            background: #00ff00;
+            color: #000;
+        }
+        .yellow { color: #ffff00; }
+        .blue { color: #00ffff; }
+        .red { color: #ff0000; }
+        .magenta { color: #ff00ff; }
+        .white { color: #ffffff; }
+        .msg-box {
+            color: #ffffff;
+            border-left: 3px solid #ffff00;
+            padding-left: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div id="terminal"></div>
+
+<script>
+const terminal = document.getElementById('terminal');
+
+const messages = [
+    "Optimizing database files...", "Checking coffee levels...", "Calibrating lawnmower gears...", 
+    "Measuring tatay joke database...", "Securing thermostat lockboxes...", "Analyzing grill temperature..."
+];
+
+const warnings = [
+    "[INFO] Tatay joke capacity reached maximum levels (100%).",
+    "[WARNING] Unsupervised adjustment of the thermostat detected nearby.",
+    "[SYS] Family protection systems running at maximum safety.",
+    "[ALERT] Remote control battery voltage dropped below nominal thresholds.",
+    "[INFO] Grill master certification verified on this local network.",
+    "[SYS] System overload: High levels of hard work and guidance detected."
+];
+
+function sleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+function clear() { terminal.innerHTML = ''; }
+function print(text, className = '') {
+    const span = document.createElement('span');
+    span.className = className;
+    span.innerHTML = text + '\n';
+    terminal.appendChild(span);
+    window.scrollTo(0, document.body.scrollHeight);
+}
+
+// 1. Initial Menu Screen
+function showMenu() {
+    clear();
+    print("=============================================");
+    print("         SYSTEM DEPLOYMENT PORTAL          ", "blue");
+    print("=============================================");
+    print("[1] Check system and storage optimization data\n");
+    print("=============================================");
+    
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.innerText = 'Select option: [1]';
+    btn.onclick = () => startApp();
+    terminal.appendChild(btn);
+}
+
+// 2. Progress Scan
+async function startApp() {
+    clear();
+    print("\nLAUNCHING HARDWARE DIAGNOSTICS PLATFORM...\n");
+    await sleep(1000);
+
+    for (let progress = 0; progress <= 100; progress += Math.floor(Math.random() * 8) + 4) {
+        if (progress > 100) progress = 100;
+        clear();
+        print("\nLAUNCHING HARDWARE DIAGNOSTICS PLATFORM...\n");
+        const filled = Math.floor(10 * progress / 100);
+        const bar = "█".repeat(filled) + "-".repeat(10 - filled);
+        const msg = messages[Math.floor(Math.random() * messages.length)];
+        print(`[${bar}] ${progress}% ${msg}`);
+        await sleep(150);
+    }
+
+    await sleep(500);
+    clear();
+    print("========================================");
+    print(" !! TELEMETRY SCAN COMPLETE !! ", "yellow");
+    print("========================================");
+    print("HARDWARE STATUS : 100% MAXIMUM PERFORMANCE");
+    print("FAMILY GROUP    : ACTIVATED");
+    print("========================================");
+    print("CHIEF ENGINEER  : Tatay / Father");
+    print("SYSTEM VERDICT  : ABSOLUTE LEGEND DETECTED", "blue");
+    print("PERFORMANCE     : EXCEEDS ALL INDUSTRY STANDARDS");
+    print("\n[!] GENERATING GRAPHICAL INTERFACE...");
+    print("[!] LOAD BALANCING CELEBRATORY SENTIMENT...");
+    print("========================================\n");
+
+    await sleep(2500);
+    runDadGrid();
+}
+
+// 3. Snake Game Simulation
+async function runDadGrid() {
+    let eaten = 0;
+    while (eaten < 3) {
+        clear();
+        print("=============================================", "blue");
+        print(`     GATHERING TATAY ACHIEVEMENTS: (${eaten}/3) `);
+        print("=============================================\n");
+        
+        print("X X X X X X X X X X X X X X
